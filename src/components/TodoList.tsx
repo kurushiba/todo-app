@@ -1,0 +1,31 @@
+import type { Todo } from '../App';
+
+type Props = {
+  todos: Todo[];
+  onToggle: (id: number) => void;
+  onDelete: (id: number) => void;
+};
+
+function TodoList({ todos, onToggle, onDelete }: Props) {
+  if (todos.length === 0) {
+    return <p className="empty-state">タスクがありません</p>;
+  }
+
+  return (
+    <ul className="todo-list">
+      {todos.map((todo) => (
+        <li key={todo.id} className={todo.completed ? 'completed' : ''}>
+          <input
+            type="checkbox"
+            checked={todo.completed}
+            onChange={() => onToggle(todo.id)}
+          />
+          <span>{todo.text}</span>
+          <button onClick={() => onDelete(todo.id)}>削除</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default TodoList;
